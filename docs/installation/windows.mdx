@@ -13,6 +13,6 @@ import { useDocsVersion } from '@docusaurus/plugin-content-docs/client';
 
 ## Shell Commands
 
-<CodeBlock language="bash">{`unzip -zxvf apache-bifromq-${useDocsVersion()?.label}-windows.zip
-cd bifromq\\bin
+<CodeBlock language="bash">{`tar -xzf apache-bifromq-${useDocsVersion()?.label?.replace(' (latest)', '')}.tar.gz
+cd apache-bifromq-${useDocsVersion()?.label?.replace(' (latest)', '')}\\bin
 standalone.bat start`}</CodeBlock>

@@ -12,7 +12,7 @@ import { useDocsVersion } from '@docusaurus/plugin-content-docs/client';
 For a rapid setup, Docker is recommended:
 
 <CodeBlock language="bash">
-  {`docker run -d --name bifromq -p 1883:1883 apache/bifromq:${useDocsVersion().label}`}
+  {`docker run -d --name bifromq -p 1883:1883 apache/bifromq:${useDocsVersion().label.replace(' (latest)', '')}`}
 </CodeBlock>
 
 For further installation alternatives and comprehensive details, refer to [Installation](../installation/intro.md).

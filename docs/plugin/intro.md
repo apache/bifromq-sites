@@ -22,7 +22,7 @@ not as a production security implementation. See the [Security Model](../admin_g
 ## Plugin Development
 
 - Project Organization: A pf4j project can contain multiple plugin implementations.
-- Singleton Plugins: Extensions of AuthProvider, ClientBalancer, Resource Throttler, and Setting Provider types are singletons at runtime. The specific type to be loaded needs to be specified through a configuration file.
+- Singleton Plugins: Extensions of AuthProvider, ClientBalancer, Resource Throttler, and Setting Provider types are singletons at runtime. For AuthProvider, Resource Throttler, and Setting Provider, the FQN can be omitted when a plugin should be selected automatically. BifroMQ selects the first available implementation by fully qualified class name. An explicitly configured class must be available or startup fails.
 - Multiple Instance Plugins: EventCollector allows for multiple different types of instances to exist, with interface methods of these EventCollector instances being called back simultaneously.
 - Quick Start：We provide a plugin project scaffolding tool, allowing you to start plugin development quickly. See [Start a BifroMQ Plugin Project Quickly](../plugin_practice/#start-a-bifromq-plugin-project-quickly)
 

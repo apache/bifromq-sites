@@ -1,7 +1,7 @@
 openapi: 3.0.1
 info:
   title: BifroMQ RESTful API
-  version: "4.0.0-incubating"
+  version: "4.0.1-incubating"
 paths:
   /store/balancer/disable:
     put:

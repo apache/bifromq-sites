@@ -13,5 +13,5 @@ import { useDocsVersion } from '@docusaurus/plugin-content-docs/client';
 
 ## Shell Commands
 
-<CodeBlock language="bash">{`tar -zxvf apache-bifromq-${useDocsVersion()?.label}.tar.gz --strip-components 1  -C /usr/share/bifromq/
+<CodeBlock language="bash">{`tar -zxvf apache-bifromq-${useDocsVersion()?.label?.replace(' (latest)', '')}.tar.gz --strip-components 1  -C /usr/share/bifromq/
 cd /usr/share/bifromq && ./bin/standalone.sh start`}</CodeBlock>

@@ -1,0 +1,32 @@
+---
+sidebar_position: 4
+title: "Install from Source"
+---
+
+import React from 'react';
+import CodeBlock from '@theme/CodeBlock';
+import { useDocsVersion } from '@docusaurus/plugin-content-docs/client';
+
+## Prerequisites
+
+- JDK 17+
+- Bash
+
+## Build
+
+Clone the repository to local workspace
+
+<CodeBlock language="bash">{`cd <YOUR_WORKSPACE>
+git clone --branch ${useDocsVersion()?.label?.replace(' (latest)', '')?.trim()} https://github.com/apache/bifromq bifromq`}</CodeBlock>
+
+<CodeBlock language="bash">{`cd bifromq
+./mvnw -v
+./mvnw -U clean verify -DskipTests -Pbuild-release`}</CodeBlock>
+
+The build output consists of several archive files with sha512 checksum located under /target/output
+
+- {`apache-bifromq-${useDocsVersion()?.label?.replace(' (latest)', '')?.trim()}-src.tar.gz`}
+- {`apache-bifromq-${useDocsVersion()?.label?.replace(' (latest)', '')?.trim()}.tar.gz`}
+
+The binary `.tar.gz` archive includes the Unix and Windows startup scripts. Windows users can run
+`bin/standalone.bat` after extracting the archive.

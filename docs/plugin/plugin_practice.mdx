@@ -16,13 +16,13 @@ To jump start your BifroMQ plugin development, execute the following Maven comma
 <CodeBlock language="bash">{`mvn archetype:generate \\
     -DarchetypeGroupId=org.apache.bifromq \\
     -DarchetypeArtifactId=bifromq-plugin-archetype \\
-    -DarchetypeVersion=${useDocsVersion()?.label} \\
+    -DarchetypeVersion=${useDocsVersion()?.label?.replace(' (latest)', '')} \\
     -DgroupId=<YOUR_GROUP_ID> \\
     -DartifactId=<YOUR_ARTIFACT_ID> \\
     -Dversion=<YOUR_PROJECT_VERSION> \\
     -DpluginName=<YOUR_PLUGIN_CLASS_NAME> \\
     -DpluginContextName=<YOUR_PLUGIN_CONTEXT_CLASS_NAME> \\
-    -DbifromqVersion=${useDocsVersion()?.label} \\
+    -DbifromqVersion=${useDocsVersion()?.label?.replace(' (latest)', '')} \\
     -DinteractiveMode=false`}</CodeBlock>
 
 Replace `<YOUR_GROUP_ID>`, `<YOUR_ARTIFACT_ID>`, `<YOUR_PROJECT_VERSION>`, `<YOUR_PLUGIN_CLASS_NAME>`,

@@ -72,7 +72,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           editUrl: ({ versionDocsDirPath, docPath }) =>
             `https://github.com/apache/${siteRepoName}/tree/master/${versionDocsDirPath}/${docPath}`,
-          lastVersion: '4.0.0-incubating',
+          lastVersion: '4.0.1-incubating',
           versions: {
             current: {
               label: 'Development',
@@ -81,7 +81,7 @@ const config: Config = {
               badge: true,
               noIndex: true,
             },
-            '4.0.0-incubating': {
+            '4.0.1-incubating': {
               label: `${releaseVersion} (latest)`,
               badge: true,
             },

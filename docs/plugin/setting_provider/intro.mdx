@@ -15,11 +15,13 @@ The Plugin's interface is defined in the following Maven module:
 <CodeBlock language="xml">{`<dependency>
     <groupId>org.apache.bifromq</groupId>
     <artifactId>bifromq-plugin-setting-provider</artifactId>
-    <version>${useDocsVersion().label}</version>
+    <version>${useDocsVersion().label.replace(' (latest)', '')}</version>
 </dependency>`}</CodeBlock>
 
-BifroMQ allows only a single instance of the Setting Provider to run at a time. You can configure the specific implementation class to be loaded through a configuration file by specifying its fully qualified name (FQN) using the following
-key:
+BifroMQ allows only a single instance of the Setting Provider to run at a time. You can select the implementation class through
+the configuration file by specifying its fully qualified name (FQN). When `settingProviderFQN` is omitted, BifroMQ selects the
+first available Setting Provider by FQN. An explicitly configured class must be available or startup fails. Use the following
+key when selecting a specific implementation:
 
 ```yaml
 settingProviderFQN: "YOUR_SETTING_PROVIDER_CLASS"

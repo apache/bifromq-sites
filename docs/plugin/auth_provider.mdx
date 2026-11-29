@@ -11,11 +11,13 @@ The Auth Provider plugin enhances BifroMQ by integrating authentication and auth
 <CodeBlock language="xml">{`<dependency>
     <groupId>org.apache.bifromq</groupId>
     <artifactId>bifromq-plugin-auth-provider</artifactId>
-    <version>${useDocsVersion().label}</version>
+    <version>${useDocsVersion().label.replace(' (latest)', '')}</version>
 </dependency>`}</CodeBlock>
 
-BifroMQ operates with only one instance of the Auth Provider at any given time. The specific class to be loaded can be configured in [configuration file](../admin_guide/configuration/config_file_manual.md) by specifying its Fully
-Qualified Name (FQN):
+BifroMQ operates with only one instance of the Auth Provider at any given time. The implementation class can be selected in the
+[configuration file](../admin_guide/configuration/config_file_manual.md) by specifying its Fully Qualified Name (FQN). When
+`authProviderFQN` is omitted, BifroMQ selects the first available Auth Provider by FQN. An explicitly configured class must be
+available or startup fails:
 
 ```yaml
 authProviderFQN: "YOUR_AUTH_PROVIDER_CLASS"

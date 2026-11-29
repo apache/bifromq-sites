@@ -11,7 +11,7 @@ The Event Collector plugin is designed to capture a variety of events that occur
 <CodeBlock language="xml">{`<dependency>
     <groupId>org.apache.bifromq</groupId>
     <artifactId>bifromq-plugin-event-collector</artifactId>
-    <version>${useDocsVersion().label}</version>
+    <version>${useDocsVersion().label.replace(' (latest)', '')}</version>
 </dependency>`}</CodeBlock>
 
 Upon startup, BifroMQ scans the plugins directory and loads all available EventCollector implementations. It is recommended that each EventCollector focuses only on a simple specific task by utilizing the EventType feature to filter out

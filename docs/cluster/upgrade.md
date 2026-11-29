@@ -48,6 +48,13 @@ If you are using any **custom plugins**, you must:
 1. **Update your plugin code** to use the latest interfaces, and
 2. **Rebuild** your plugins against the new version of BifroMQ before upgrading.
 
+### Upgrade from 4.0.0-incubating to 4.0.1-incubating
+
+4.0.1-incubating is a patch release in the 4.0 series. The release keeps the 4.0 data and inter-cluster RPC compatibility
+boundaries. Review the configuration changes before restarting nodes, especially `metricsTags`, the MQTT listener Proxy Protocol
+options, forwarded client-address headers, and the route-cleanup interval defaults. Build custom plugins against the exact
+BifroMQ version you deploy.
+
 ### In-Place Upgrade
 
 This method is suitable when the new version maintains both data compatibility and inter-cluster RPC protocol compatibility with the existing version.

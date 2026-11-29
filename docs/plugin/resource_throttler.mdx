@@ -17,11 +17,13 @@ The interface for the plugin is defined in the following Maven module:
 <CodeBlock language="xml">{`<dependency>
     <groupId>org.apache.bifromq</groupId>
     <artifactId>bifromq-plugin-resource-throttler</artifactId>
-    <version>${useDocsVersion().label}</version>
+    <version>${useDocsVersion().label.replace(' (latest)', '')}</version>
 </dependency>`}</CodeBlock>
 
-BifroMQ allows only one instance of the Resource Throttler to run at a time. The specific implementation class to be loaded must be specified in the [configuration file](../admin_guide/configuration/config_file_manual.md) by its
-Fully Qualified Name (FQN):
+BifroMQ allows only one instance of the Resource Throttler to run at a time. The implementation class can be selected in the
+[configuration file](../admin_guide/configuration/config_file_manual.md) by its Fully Qualified Name (FQN). When
+`resourceThrottlerFQN` is omitted, BifroMQ selects the first available Resource Throttler by FQN. An explicitly configured class
+must be available or startup fails:
 
 ```yaml
 resourceThrottlerFQN: "YOUR_SETTING_PROVIDER_CLASS"

@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkbifromq=globalThis.webpackChunkbifromq||[]).push([[21672],{33024(u){u.exports=JSON.parse('{"authors":[{"name":"Yonny(Yu) Hao","url":"https://github.com/popduke","key":"HaoYu","page":null,"count":2},{"name":"Gu Jiawei","url":"https://github.com/Gujiawei-Edinburgh","key":"GuJiawei","page":null,"count":1}]}')}}]);

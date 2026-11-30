@@ -4,10 +4,39 @@
         <title>Apache BifroMQ (Incubating) Blog</title>
         <link>https://bifromq.apache.org/blog/</link>
         <description>Apache BifroMQ (Incubating) Blog</description>
-        <lastBuildDate>Wed, 28 Jan 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Announcing Apache BifroMQ 4.0.1-incubating]]></title>
+            <link>https://bifromq.apache.org/blog/announcing-apache-bifromq-4-0-1-incubating/</link>
+            <guid>https://bifromq.apache.org/blog/announcing-apache-bifromq-4-0-1-incubating/</guid>
+            <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Apache BifroMQ 4.0.1-incubating fixes MQTT delivery and routing behavior and adds configurable metrics tags and clearer plugin selection.]]></description>
+            <content:encoded><![CDATA[<p>Apache BifroMQ 4.0.1-incubating is now available. This maintenance release improves MQTT protocol handling, message routing, and resource cleanup. It also lets operators add common labels to metrics and control how individual listeners handle forwarded client addresses. Java 17 remains the runtime baseline.</p>
+<h2 class="anchor anchorTargetStickyNavbar_aAmt" id="mqtt-delivery-and-cluster-behavior">MQTT delivery and cluster behavior<a href="https://bifromq.apache.org/blog/announcing-apache-bifromq-4-0-1-incubating/#mqtt-delivery-and-cluster-behavior" class="hash-link" aria-label="Direct link to MQTT delivery and cluster behavior" title="Direct link to MQTT delivery and cluster behavior" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>MQTT protocol handling.</strong> MQTT 5 clients receive the correct <code>Maximum QoS</code> value in <code>CONNACK</code>, and retransmitted <code>PUBLISH</code> packets carry the correct <code>DUP</code> flag. The broker now applies packet-size limits to the entire encoded packet and cleans up delivery state for oversized outbound messages.</li>
+<li class=""><strong>Session delivery.</strong> QoS 1 retries now account for partial acknowledgements. Outbound QoS 0 messages no longer extend a client's keepalive deadline, and a session replaced by a newer connection can no longer remove the replacement's registration.</li>
+<li class=""><strong>Routing and backpressure.</strong> The distribution service keeps routing metadata current when subscriptions change and scans for stale routes in bounded batches. The inbox service improves message fetching during concurrent session updates and retries send-buffer confirmations that were rejected under load.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_aAmt" id="what-to-check-before-upgrading">What to check before upgrading<a href="https://bifromq.apache.org/blog/announcing-apache-bifromq-4-0-1-incubating/#what-to-check-before-upgrading" class="hash-link" aria-label="Direct link to What to check before upgrading" title="Direct link to What to check before upgrading" translate="no">​</a></h2>
+<p>Upgrades from 4.0.0-incubating retain data and inter-cluster RPC compatibility. Review these settings before restarting nodes. <a class="" href="https://bifromq.apache.org/docs/cluster/upgrade/#upgrade-from-400-incubating-to-401-incubating">Cluster upgrade guide</a></p>
+<ul>
+<li class=""><strong>Plugin selection.</strong> When <code>authProviderFQN</code>, <code>resourceThrottlerFQN</code>, or <code>settingProviderFQN</code> is omitted, BifroMQ picks the first available implementation in fully qualified class name order. If implementations are available and an explicit class name matches none of them, startup fails. Configure and verify a production <code>AuthProvider</code>. The bundled <code>DemoAuthProvider</code> allows connections without a production authentication check when its webhook is absent. Build custom plugins against the BifroMQ version you deploy. <a class="" href="https://bifromq.apache.org/docs/plugin/auth_provider/">Auth provider guide</a></li>
+<li class=""><strong>Metrics labels.</strong> Use <code>metricsTags</code> in <code>standalone.yml</code> to add labels such as <code>region</code> and <code>deployment</code> to metrics emitted by a process. If your dashboards or alerts rely on the global <code>env</code> label, set <code>metricsTags.env</code> to the value previously used for <code>clusterConfig.env</code>. Selected cluster metrics now carry <code>clusterEnv</code>. <a class="" href="https://bifromq.apache.org/docs/admin_guide/configuration/config_file_manual/">Configuration reference</a></li>
+<li class=""><strong>Proxy and load balancer settings.</strong> Review the MQTT listener settings for PROXY protocol and forwarded client addresses on deployments behind a proxy or load balancer. These settings can be configured per listener. <a href="https://github.com/apache/bifromq/releases/tag/v4.0.1-incubating" target="_blank" rel="noopener noreferrer" class="">Release notes</a></li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_aAmt" id="download-401-incubating">Download 4.0.1-incubating<a href="https://bifromq.apache.org/blog/announcing-apache-bifromq-4-0-1-incubating/#download-401-incubating" class="hash-link" aria-label="Direct link to Download 4.0.1-incubating" title="Direct link to Download 4.0.1-incubating" translate="no">​</a></h2>
+<p>The release includes a source archive and a convenience binary archive with Unix and Windows startup scripts. On Windows, extract the binary archive and run <code>bin\standalone.bat start</code>. The <code>apache/bifromq:4.0.1-incubating</code> Docker tag is available for both <code>linux/amd64</code> and <code>linux/arm64</code>. <a href="https://downloads.apache.org/incubator/bifromq/4.0.1-incubating/" target="_blank" rel="noopener noreferrer" class="">Release artifacts</a> · <a class="" href="https://bifromq.apache.org/download/#verify-your-download">Verification instructions</a></p>
+<p>Thank you to everyone who contributed code, reviewed changes, tested the release, or voted on it. <a href="https://github.com/apache/bifromq/releases/tag/v4.0.1-incubating" target="_blank" rel="noopener noreferrer" class="">Full release notes and acknowledgements</a></p>]]></content:encoded>
+            <category>Apache</category>
+            <category>BifroMQ</category>
+            <category>MQTT</category>
+            <category>Incubator</category>
+            <category>Release</category>
+        </item>
         <item>
             <title><![CDATA[Announcing Apache BifroMQ 4.0.0-incubating]]></title>
             <link>https://bifromq.apache.org/blog/announcing-apache-bifromq-4-0-0-incubating/</link>

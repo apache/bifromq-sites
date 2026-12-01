@@ -1,0 +1,63 @@
+.launcher {
+  position: fixed;
+  right: calc(var(--ask-ai-offset) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--ask-ai-offset) + env(safe-area-inset-bottom, 0px));
+  z-index: calc(var(--ifm-z-index-fixed) - 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  width: var(--ask-ai-width);
+  height: var(--ask-ai-height);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: #3853da;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 20%);
+  cursor: pointer;
+  font: 600 0.9375rem/1.2 var(--font-sans);
+}
+
+:global(html[data-theme='dark']) .launcher {
+  color: var(--color-accent);
+}
+
+.launcher:hover {
+  border-color: currentColor;
+}
+
+.launcher:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 12px 44px rgb(0 0 0 / 24%);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.links,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.links {
+  font-size: 0.875rem;
+}
+
+.actions {
+  justify-content: flex-end;
+}

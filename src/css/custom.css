@@ -50,6 +50,9 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 24px;
+  --ask-ai-offset: 0.75rem;
+  --ask-ai-width: 3.5rem;
+  --ask-ai-height: 4rem;
 
   /* Docusaurus Overrides */
   --ifm-color-primary: var(--color-accent);
@@ -61,6 +64,11 @@
   --ifm-footer-background-color: var(--color-bg);
   --ifm-navbar-link-hover-color: var(--color-text-primary);
   --ifm-navbar-item-padding-horizontal: 0.75rem;
+}
+
+button.theme-back-to-top-button {
+  right: calc(var(--ask-ai-offset) + (var(--ask-ai-width) - 3rem) / 2 + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--ask-ai-offset) + var(--ask-ai-height) + 0.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* Dark Mode - Sophisticated Graphite Aurora */

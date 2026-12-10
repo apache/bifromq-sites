@@ -12,7 +12,7 @@
 
 <script>window._paq=window._paq||[],window._paq.push(["setDoNotTrack",!0]),window._paq.push(["disableCookies"]),window._paq.push(["trackPageView"]),window._paq.push(["enableLinkTracking"]),window._paq.push(["setTrackerUrl","https://analytics.apache.org/matomo.php"]),window._paq.push(["setSiteId","90"])</script>
 <script async src="https://analytics.apache.org/matomo.js"></script><link rel="stylesheet" href="/assets/css/styles.ba354582.css">
-<script src="/assets/js/runtime~main.58412eb3.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4f4de94f.js" defer="defer"></script>
 <script src="/assets/js/main.5fbcd0ee.js" defer="defer"></script>
 </head>
 <body>
@@ -66,6 +66,8 @@ therefore inside the trusted boundary.</p>
 class-loader isolation supports dependency and implementation separation; it is not a security sandbox.</p>
 <p>Installed plugins and the people who approve them must be trusted. Operators are responsible for reviewing plugin code,
 protecting the plugin supply chain, managing plugin credentials, and restricting plugin network access.</p>
+<p>Auth Providers must enforce the <a class="" href="/docs/plugin/auth_provider/#user-id-requirements">user ID requirements</a> before
+returning a successful authentication result.</p>
 <h3 class="anchor anchorTargetStickyNavbar_aAmt" id="mqtt-clients">MQTT Clients<a href="#mqtt-clients" class="hash-link" aria-label="Direct link to MQTT Clients" title="Direct link to MQTT Clients" translate="no">​</a></h3>
 <p>MQTT clients are outside the trusted boundary.</p>
 <p>BifroMQ is responsible for safely processing MQTT protocol input and for enforcing the authentication and authorization

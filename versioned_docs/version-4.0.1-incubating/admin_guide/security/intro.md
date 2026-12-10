@@ -74,6 +74,9 @@ class-loader isolation supports dependency and implementation separation; it is 
 Installed plugins and the people who approve them must be trusted. Operators are responsible for reviewing plugin code,
 protecting the plugin supply chain, managing plugin credentials, and restricting plugin network access.
 
+Auth Providers must enforce the [user ID requirements](../../plugin/auth_provider.mdx#user-id-requirements) before
+returning a successful authentication result.
+
 ### MQTT Clients
 
 MQTT clients are outside the trusted boundary.

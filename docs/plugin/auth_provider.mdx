@@ -173,6 +173,16 @@ message MQTT5ExtendedAuthResult {
 Successful authentication returns an Ok structure with tenantId, userId, and optionally additional metadata in attrs, which is copied to ClientInfo. A Reject return indicates failure due to incorrect authentication info (BadPass),
 unauthorized access (NotAuthorized), or internal errors (Error), with detailed explanations in optional fields.
 
+### User ID Requirements
+
+BifroMQ reserves the forward slash (`/`, U+002F) for internal session identifiers. For MQTT 3 and MQTT 5, including
+MQTT 5 extended authentication, the Auth Provider must return a `userId` without `/` on success. The MQTT `username`
+and `clientId` fields follow their own validation rules.
+
+If external identifiers can contain `/`, map them to stable `userId` values without `/` that stay unique within each
+tenant. Keep the returned `userId` stable across connections. Changing it changes the persistent session identity even
+if the `clientId` stays the same. If the Auth Provider cannot return a valid `userId`, it must reject authentication.
+
 ## Authorization
 
 BifroMQ checks permissions for Publish, Subscribe, and Unsubscribe actions via:
@@ -204,7 +214,7 @@ BifroMQ will include the following predefined metadata in the `metadata` propert
 | Key           | Description                                        | Possible Values                                      |
 | ------------- | -------------------------------------------------- | ---------------------------------------------------- |
 | `ver`         | MQTT protocol version                              | `"3"` (MQTT 3.1), `"4"` (MQTT 3.1.1), `"5"` (MQTT 5) |
-| `userId`      | User ID                                            | User-defined string                                  |
+| `userId`      | User ID                                            | [Auth Provider output without `/`](#user-id-requirements) |
 | `clientId`    | Client ID                                          | User-defined string                                  |
 | `channelId`   | Channel ID                                         | System-generated unique identifier                   |
 | `address`     | Client address                                     | IP address or hostname of the client                 |

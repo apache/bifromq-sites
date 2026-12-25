@@ -1,0 +1,7 @@
+# Ask AI loads Kapa and hCaptcha only after explicit visitor consent.
+# ASF Data Privacy guidance, 2026-12-03:
+# https://lists.apache.org/thread/f0r51y4owbg23710kj4sk76zrm4plzwn
+# Ask AI loads Kapa and hCaptcha only after explicit visitor consent.
+# ASF Data Privacy guidance 2026-12-03
+# https//lists.apache.org/thread/f0r51y4owbg23710kj4sk76zrm4plzwn
+SetEnv CSPPROJECTDOMAINS "https//widget.kapa.ai https//proxy.kapa.ai https//hcaptcha.com https//*.hcaptcha.com"

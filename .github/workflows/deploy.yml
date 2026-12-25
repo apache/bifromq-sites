@@ -43,8 +43,8 @@ jobs:
         run: pnpm run typecheck
       - name: Build and check generated site
         run: pnpm run check:site
-      - name: Copy .asf.yaml
-        run: cp .asf.yaml build/.asf.yaml
+      - name: Copy ASF site configuration
+        run: cp .asf.yaml .htaccess build/
       - name: Publish to asf-site
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy }}
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
